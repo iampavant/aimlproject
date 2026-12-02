@@ -1,0 +1,74 @@
+Dataset shape: (5000, 12)
+   Age  Gender Degree  ...  Communication_Score  Placement_Status  Salary_LPA
+0   20  Female  BTech  ...                  6.2        Not Placed        0.00
+1   25    Male    MCA  ...                  3.0        Not Placed        0.00
+2   24    Male    BSc  ...                  7.5            Placed        9.84
+3   23    Male  BTech  ...                  2.7            Placed       10.34
+4   23  Female  BTech  ...                  5.3        Not Placed        0.00
+
+[5 rows x 12 columns]
+\nMissing values:\n Age                      0
+Gender                   0
+Degree                   0
+Study_Hours_Per_Day      0
+Attendance_Percent       0
+Internal_Marks           0
+Assignment_Marks         0
+Backlogs                 0
+Internship_Experience    0
+Communication_Score      0
+Placement_Status         0
+Salary_LPA               0
+dtype: int64
+\n========== CLASSIFICATION RESULTS ==========
+\n--- Logistic Regression ---
+Accuracy: 0.783
+Precision (macro): 0.7264
+Recall (macro): 0.6313
+F1-score (macro): 0.6482
+Confusion Matrix [Not Placed, Placed]:
+[[701  44]
+ [173  82]]
+Classification Report:\n               precision    recall  f1-score   support
+
+  Not Placed       0.80      0.94      0.87       745
+      Placed       0.65      0.32      0.43       255
+
+    accuracy                           0.78      1000
+   macro avg       0.73      0.63      0.65      1000
+weighted avg       0.76      0.78      0.75      1000
+
+\n--- Random Forest Classifier ---
+Accuracy: 0.764
+Precision (macro): 0.695
+Recall (macro): 0.5798
+F1-score (macro): 0.5819
+Confusion Matrix [Not Placed, Placed]:
+[[712  33]
+ [203  52]]
+Classification Report:\n               precision    recall  f1-score   support
+
+  Not Placed       0.78      0.96      0.86       745
+      Placed       0.61      0.20      0.31       255
+
+    accuracy                           0.76      1000
+   macro avg       0.69      0.58      0.58      1000
+weighted avg       0.74      0.76      0.72      1000
+
+\n========== MULTIPLE LINEAR REGRESSION ==========
+Inputs: ['Age', 'Study_Hours_Per_Day', 'Attendance_Percent', 'Internal_Marks', 'Assignment_Marks', 'Backlogs', 'Communication_Score', 'Gender', 'Degree', 'Internship_Experience']
+Target: Salary_LPA (placed students only)
+MAE: 0.6721
+MSE: 0.6719
+RMSE: 0.8197
+R2: 0.6298
+Adjusted R2: 0.6033
+\n========== K-MEANS CLUSTERING ==========
+Number of clusters (K): 3
+Cluster counts:\n Cluster
+0    2081
+1    2117
+2     802
+Name: count, dtype: int64
+Silhouette Score: 0.0885
+Centroids are in transformed feature space; shape: (3, 17)
